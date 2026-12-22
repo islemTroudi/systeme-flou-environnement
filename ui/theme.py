@@ -11,6 +11,10 @@ PAGES = [("accueil", "home", "Accueil"), ("indicateurs", "tune", "Indicateurs"),
          ("regles", "rule", "Règles activées")]
 
 STYLE = """<style>
+/* Menu lateral aligne a gauche */
+[data-testid="stSidebar"] .stButton button{justify-content:flex-start;padding:12px 16px}
+[data-testid="stSidebar"] .stButton button div,[data-testid="stSidebar"] .stButton button>span{justify-content:flex-start;text-align:left}
+[data-testid="stSidebar"] .stButton button>div{width:100%}
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&display=swap');
 html,body,.stApp,.stApp p,.stApp h1,.stApp h2,.stApp h3{font-family:'Montserrat',sans-serif}
 body{background:linear-gradient(160deg,#1d5c4a,#0b2a1c 55%,#06170f) fixed}
