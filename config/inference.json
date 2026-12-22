@@ -1,0 +1,6 @@
+{
+  "implication": "min",
+  "agregation": "max",
+  "defuzzification": "centroid",
+  "pas": 0.5
+}

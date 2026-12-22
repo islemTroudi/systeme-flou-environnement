@@ -6,17 +6,15 @@ import streamlit as st
 from data_io.chargement import ErreurConfiguration, charger_configuration
 from engine.evaluation import evaluer_regles
 from engine.fuzzification import ErreurSaisie, fuzzifier
+from engine.moteur import CAS, NOMS, evaluer
+from ui.resultats import afficher_resultats
 from ui.theme import accueil, aller, habiller, titre
 
 ICONES = {"pollution_eau": "water_drop", "pollution_air": "air", "dechets": "delete", "temperature": "thermostat",
           "precipitations": "rainy", "humidite_sol": "humidity_percentage", "erosion": "landslide",
           "vegetation": "grass", "biodiversite": "pets", "disponibilite_eau": "water"}
-GROUPE_ISLEM = ["pollution_eau", "pollution_air", "dechets", "temperature", "precipitations"]
-SCENARIOS = {
-    "Favorable": ("eco", (10, 10, 10, 20, 90)),
-    "Modéré": ("balance", (50, 45, 50, 24, 90)),
-    "Dégradé": ("warning", (85, 80, 90, 36, 15)),
-}
+SCENARIOS = {"Favorable": ("eco", CAS["favorable"]), "Modéré": ("balance", CAS["moyen"]),
+             "Dégradé": ("warning", CAS["degrade"])}
 COULEURS = {"faible": "#22c55e", "modere": "#eab308", "eleve": "#f97316", "critique": "#ef4444"}
 def _barres(degres):
     return "".join(
@@ -25,7 +23,7 @@ def _barres(degres):
 
 
 def _appliquer(valeurs):
-    for nom, x in zip(GROUPE_ISLEM, valeurs):
+    for nom, x in zip(NOMS, valeurs):
         st.session_state[nom] = float(x)
 
 
@@ -39,8 +37,11 @@ def _indicateurs(entrees, degres):
             st.slider(f":material/{ICONES.get(nom, 'monitoring')}: {v['libelle']} ({v['unite']})",
                       float(v["min"]), float(v["max"]), step=float(v.get("pas", 1)), format="%.0f", key=nom)
             st.markdown(_barres(degres[nom]), unsafe_allow_html=True)
-    st.button("Voir les règles activées", icon=":material/arrow_forward:", type="primary",
-              on_click=aller, args=("regles",))
+    gauche, droite, _ = st.columns([1.2, 1.2, 1.6])
+    gauche.button("Voir les résultats", icon=":material/analytics:", type="primary", on_click=aller,
+                  args=("resultats",), width="stretch")
+    droite.button("Voir les règles activées", icon=":material/rule:", on_click=aller, args=("regles",),
+                  width="stretch")
 
 
 def _regles(activees):
@@ -56,6 +57,17 @@ def _regles(activees):
             f'priorité <b>{escape(a["alors"].get("priorite", "-"))}</b><br>'
             f'<small>{escape(a["justification"])}</small></div>', unsafe_allow_html=True)
     st.button("Modifier les indicateurs", icon=":material/arrow_back:", on_click=aller, args=("indicateurs",))
+
+
+def _resultats(valeurs):
+    with st.container(border=True, key="carte_resultats"):
+        resultats, _ = evaluer(valeurs)
+        afficher_resultats(resultats)
+    gauche, droite, _ = st.columns([1.2, 1.2, 1.6])
+    gauche.button("Modifier les valeurs", icon=":material/arrow_back:", on_click=aller,
+                  args=("indicateurs",), width="stretch")
+    droite.button("Expliquer par les règles", icon=":material/rule:", on_click=aller, args=("regles",),
+                  width="stretch")
 
 
 def afficher():
@@ -87,5 +99,7 @@ def afficher():
         _indicateurs(entrees, degres)
     elif page == "regles":
         _regles(activees)
+    elif page == "resultats":
+        _resultats(valeurs)
     else:
         accueil(len(entrees), len(config["regles"]))

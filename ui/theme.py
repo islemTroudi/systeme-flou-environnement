@@ -8,7 +8,8 @@ import streamlit as st
 STATIC = Path(__file__).parent.parent / "static"
 LOGO = "app/static/logo_ecoflou.png"
 PAGES = [("accueil", "home", "Accueil"), ("indicateurs", "tune", "Indicateurs"),
-         ("regles", "rule", "Règles activées")]
+         ("regles", "rule", "Règles activées"),
+         ("resultats", "analytics", "Résultats")]
 
 STYLE = """<style>
 /* Menu lateral aligne a gauche */
@@ -99,7 +100,7 @@ def habiller(page):
         _menu("cote", [st] * len(PAGES), page)
         st.markdown('<div class="equipe">Islem Troudi et Rania Miled</div>', unsafe_allow_html=True)
     with st.container(key="entete"):
-        colonnes = st.columns([2, 1, 1, 1.3], vertical_alignment="center")
+        colonnes = st.columns([1.6, 1, 1.1, 1.3, 1.1], vertical_alignment="center")
         colonnes[0].markdown(marque, unsafe_allow_html=True)
         _menu("haut", colonnes[1:], page)
 

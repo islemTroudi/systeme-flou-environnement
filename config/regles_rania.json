@@ -1,0 +1,281 @@
+{
+  "regles": [
+    {
+      "id": "R16",
+      "operateur": "ET",
+      "si": [
+        [
+          "erosion",
+          "elevee"
+        ],
+        [
+          "vegetation",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Un sol nu et erode se degrade vite."
+    },
+    {
+      "id": "R17",
+      "operateur": "ET",
+      "si": [
+        [
+          "biodiversite",
+          "faible"
+        ],
+        [
+          "disponibilite_eau",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "critique",
+        "priorite": "urgente"
+      },
+      "justification": "Biodiversite pauvre et manque d'eau menacent la zone humide."
+    },
+    {
+      "id": "R18",
+      "operateur": "ET",
+      "si": [
+        [
+          "humidite_sol",
+          "faible"
+        ],
+        [
+          "disponibilite_eau",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Sol sec sans reserve d'eau : risque d'assechement."
+    },
+    {
+      "id": "R19",
+      "operateur": "ET",
+      "si": [
+        [
+          "erosion",
+          "elevee"
+        ],
+        [
+          "biodiversite",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "critique",
+        "priorite": "urgente"
+      },
+      "justification": "Habitat erode et especes deja peu nombreuses."
+    },
+    {
+      "id": "R20",
+      "operateur": "ET",
+      "si": [
+        [
+          "vegetation",
+          "faible"
+        ],
+        [
+          "biodiversite",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "La perte de vegetation prive les especes d'habitat."
+    },
+    {
+      "id": "R21",
+      "operateur": "OU",
+      "si": [
+        [
+          "biodiversite",
+          "faible"
+        ],
+        [
+          "erosion",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Chacun de ces signes justifie une intervention."
+    },
+    {
+      "id": "R22",
+      "operateur": "OU",
+      "si": [
+        [
+          "humidite_sol",
+          "faible"
+        ],
+        [
+          "vegetation",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "modere",
+        "priorite": "moyenne"
+      },
+      "justification": "Signal de stress a surveiller."
+    },
+    {
+      "id": "R23",
+      "operateur": "ET",
+      "si": [
+        [
+          "humidite_sol",
+          "moyenne"
+        ],
+        [
+          "disponibilite_eau",
+          "moyenne"
+        ]
+      ],
+      "alors": {
+        "risque": "modere",
+        "priorite": "moyenne"
+      },
+      "justification": "Situation hydrique intermediaire."
+    },
+    {
+      "id": "R24",
+      "operateur": "ET",
+      "si": [
+        [
+          "erosion",
+          "moyenne"
+        ],
+        [
+          "vegetation",
+          "moyenne"
+        ]
+      ],
+      "alors": {
+        "risque": "modere",
+        "priorite": "moyenne"
+      },
+      "justification": "Protection partielle du sol."
+    },
+    {
+      "id": "R25",
+      "operateur": "ET",
+      "si": [
+        [
+          "biodiversite",
+          "moyenne"
+        ]
+      ],
+      "alors": {
+        "risque": "modere",
+        "priorite": "moyenne"
+      },
+      "justification": "Biodiversite a suivre."
+    },
+    {
+      "id": "R26",
+      "operateur": "ET",
+      "si": [
+        [
+          "humidite_sol",
+          "elevee"
+        ],
+        [
+          "disponibilite_eau",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "faible",
+        "priorite": "faible"
+      },
+      "justification": "Bonnes conditions hydriques."
+    },
+    {
+      "id": "R27",
+      "operateur": "ET",
+      "si": [
+        [
+          "biodiversite",
+          "elevee"
+        ],
+        [
+          "vegetation",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "faible",
+        "priorite": "faible"
+      },
+      "justification": "Milieu riche et bien couvert."
+    },
+    {
+      "id": "R28",
+      "operateur": "ET",
+      "si": [
+        [
+          "erosion",
+          "faible"
+        ],
+        [
+          "vegetation",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "faible",
+        "priorite": "faible"
+      },
+      "justification": "Sol stable et protege."
+    },
+    {
+      "id": "R29",
+      "operateur": "ET",
+      "si": [
+        [
+          "biodiversite",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "faible",
+        "priorite": "faible"
+      },
+      "justification": "Une biodiversite elevee indique un milieu en bon etat."
+    },
+    {
+      "id": "R30",
+      "operateur": "ET",
+      "si": [
+        [
+          "biodiversite",
+          "elevee"
+        ],
+        [
+          "disponibilite_eau",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "modere",
+        "priorite": "moyenne"
+      },
+      "justification": "Milieu encore riche mais menace par le manque d'eau."
+    }
+  ]
+}
