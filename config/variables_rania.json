@@ -1,0 +1,43 @@
+{
+  "entrees": {
+    "humidite_sol": {"libelle": "Humidite du sol", "unite": "%", "min": 0, "max": 100, "pas": 1,
+      "ensembles": {
+        "faible": {"type": "trapmf", "points": [0, 0, 20, 45]},
+        "moyenne": {"type": "trimf", "points": [25, 50, 75]},
+        "elevee": {"type": "trapmf", "points": [55, 80, 100, 100]}
+      }},
+    "erosion": {"libelle": "Erosion du sol", "unite": "indice", "min": 0, "max": 100, "pas": 1,
+      "ensembles": {
+        "faible": {"type": "trapmf", "points": [0, 0, 20, 45]},
+        "moyenne": {"type": "trimf", "points": [25, 50, 75]},
+        "elevee": {"type": "trapmf", "points": [55, 80, 100, 100]}
+      }},
+    "vegetation": {"libelle": "Couverture vegetale", "unite": "%", "min": 0, "max": 100, "pas": 1,
+      "ensembles": {
+        "faible": {"type": "trapmf", "points": [0, 0, 20, 45]},
+        "moyenne": {"type": "trimf", "points": [25, 50, 75]},
+        "elevee": {"type": "trapmf", "points": [55, 80, 100, 100]}
+      }},
+    "biodiversite": {"libelle": "Biodiversite", "unite": "indice", "min": 0, "max": 100, "pas": 1,
+      "ensembles": {
+        "faible": {"type": "trapmf", "points": [0, 0, 20, 45]},
+        "moyenne": {"type": "trimf", "points": [25, 50, 75]},
+        "elevee": {"type": "trapmf", "points": [55, 80, 100, 100]}
+      }},
+    "disponibilite_eau": {"libelle": "Disponibilite de l'eau", "unite": "indice", "min": 0, "max": 100, "pas": 1,
+      "ensembles": {
+        "faible": {"type": "trapmf", "points": [0, 0, 20, 45]},
+        "moyenne": {"type": "trimf", "points": [25, 50, 75]},
+        "elevee": {"type": "trapmf", "points": [55, 80, 100, 100]}
+      }}
+  },
+  "sorties": {
+    "priorite": {"libelle": "Priorite d'action", "unite": "indice", "min": 0, "max": 100, "pas": 1,
+      "ensembles": {
+        "faible": {"type": "trapmf", "points": [0, 0, 15, 35]},
+        "moyenne": {"type": "trimf", "points": [20, 40, 60]},
+        "elevee": {"type": "trimf", "points": [45, 65, 85]},
+        "urgente": {"type": "trapmf", "points": [70, 85, 100, 100]}
+      }}
+  }
+}
