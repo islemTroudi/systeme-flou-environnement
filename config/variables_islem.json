@@ -1,0 +1,224 @@
+{
+  "entrees": {
+    "pollution_eau": {
+      "libelle": "Pollution de l'eau",
+      "unite": "indice 0-100",
+      "min": 0,
+      "max": 100,
+      "pas": 1,
+      "ensembles": {
+        "faible": {
+          "type": "trapmf",
+          "points": [
+            0,
+            0,
+            20,
+            45
+          ]
+        },
+        "moyenne": {
+          "type": "trimf",
+          "points": [
+            25,
+            50,
+            75
+          ]
+        },
+        "elevee": {
+          "type": "trapmf",
+          "points": [
+            55,
+            80,
+            100,
+            100
+          ]
+        }
+      }
+    },
+    "pollution_air": {
+      "libelle": "Pollution de l'air",
+      "unite": "indice 0-100",
+      "min": 0,
+      "max": 100,
+      "pas": 1,
+      "ensembles": {
+        "faible": {
+          "type": "trapmf",
+          "points": [
+            0,
+            0,
+            20,
+            45
+          ]
+        },
+        "moyenne": {
+          "type": "trimf",
+          "points": [
+            25,
+            50,
+            75
+          ]
+        },
+        "elevee": {
+          "type": "trapmf",
+          "points": [
+            55,
+            80,
+            100,
+            100
+          ]
+        }
+      }
+    },
+    "dechets": {
+      "libelle": "Dechets et pression humaine",
+      "unite": "indice 0-100",
+      "min": 0,
+      "max": 100,
+      "pas": 1,
+      "ensembles": {
+        "faibles": {
+          "type": "trapmf",
+          "points": [
+            0,
+            0,
+            20,
+            45
+          ]
+        },
+        "moyens": {
+          "type": "trimf",
+          "points": [
+            25,
+            50,
+            75
+          ]
+        },
+        "eleves": {
+          "type": "trapmf",
+          "points": [
+            55,
+            80,
+            100,
+            100
+          ]
+        }
+      }
+    },
+    "temperature": {
+      "libelle": "Temperature moyenne",
+      "unite": "degres C",
+      "min": 0,
+      "max": 45,
+      "pas": 1,
+      "ensembles": {
+        "froide": {
+          "type": "trapmf",
+          "points": [
+            0,
+            0,
+            10,
+            18
+          ]
+        },
+        "moderee": {
+          "type": "trimf",
+          "points": [
+            12,
+            21,
+            30
+          ]
+        },
+        "chaude": {
+          "type": "trapmf",
+          "points": [
+            24,
+            32,
+            45,
+            45
+          ]
+        }
+      }
+    },
+    "precipitations": {
+      "libelle": "Precipitations",
+      "unite": "mm/mois",
+      "min": 0,
+      "max": 300,
+      "pas": 1,
+      "ensembles": {
+        "faibles": {
+          "type": "trapmf",
+          "points": [
+            0,
+            0,
+            20,
+            60
+          ]
+        },
+        "normales": {
+          "type": "trimf",
+          "points": [
+            30,
+            90,
+            160
+          ]
+        },
+        "fortes": {
+          "type": "trapmf",
+          "points": [
+            120,
+            200,
+            300,
+            300
+          ]
+        }
+      }
+    }
+  },
+  "sorties": {
+    "risque": {
+      "libelle": "Risque ecologique",
+      "unite": "indice 0-100",
+      "min": 0,
+      "max": 100,
+      "pas": 1,
+      "ensembles": {
+        "faible": {
+          "type": "trapmf",
+          "points": [
+            0,
+            0,
+            15,
+            35
+          ]
+        },
+        "modere": {
+          "type": "trimf",
+          "points": [
+            20,
+            40,
+            60
+          ]
+        },
+        "eleve": {
+          "type": "trimf",
+          "points": [
+            45,
+            65,
+            85
+          ]
+        },
+        "critique": {
+          "type": "trapmf",
+          "points": [
+            70,
+            85,
+            100,
+            100
+          ]
+        }
+      }
+    }
+  }
+}

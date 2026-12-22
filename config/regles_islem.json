@@ -1,0 +1,289 @@
+{
+  "regles": [
+    {
+      "id": "R01",
+      "operateur": "ET",
+      "si": [
+        [
+          "pollution_eau",
+          "faible"
+        ],
+        [
+          "pollution_air",
+          "faible"
+        ],
+        [
+          "dechets",
+          "faibles"
+        ]
+      ],
+      "alors": {
+        "risque": "faible",
+        "priorite": "faible"
+      },
+      "justification": "Peu de pollution et peu de pression : milieu preserve."
+    },
+    {
+      "id": "R02",
+      "operateur": "OU",
+      "si": [
+        [
+          "pollution_eau",
+          "moyenne"
+        ],
+        [
+          "pollution_air",
+          "moyenne"
+        ],
+        [
+          "dechets",
+          "moyens"
+        ]
+      ],
+      "alors": {
+        "risque": "modere",
+        "priorite": "moyenne"
+      },
+      "justification": "Une pression intermediaire justifie une surveillance."
+    },
+    {
+      "id": "R03",
+      "operateur": "ET",
+      "si": [
+        [
+          "pollution_eau",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "L'eau polluee touche directement la zone humide."
+    },
+    {
+      "id": "R04",
+      "operateur": "ET",
+      "si": [
+        [
+          "pollution_air",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Les retombees atmospheriques degradent le milieu."
+    },
+    {
+      "id": "R05",
+      "operateur": "ET",
+      "si": [
+        [
+          "dechets",
+          "eleves"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Forte presence humaine : dechets et perturbation des especes."
+    },
+    {
+      "id": "R06",
+      "operateur": "ET",
+      "si": [
+        [
+          "pollution_eau",
+          "elevee"
+        ],
+        [
+          "dechets",
+          "eleves"
+        ]
+      ],
+      "alors": {
+        "risque": "critique",
+        "priorite": "urgente"
+      },
+      "justification": "Cumul de pollution de l'eau et de dechets."
+    },
+    {
+      "id": "R07",
+      "operateur": "ET",
+      "si": [
+        [
+          "pollution_eau",
+          "elevee"
+        ],
+        [
+          "pollution_air",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "critique",
+        "priorite": "urgente"
+      },
+      "justification": "Pollution simultanee de l'eau et de l'air."
+    },
+    {
+      "id": "R08",
+      "operateur": "ET",
+      "si": [
+        [
+          "temperature",
+          "chaude"
+        ],
+        [
+          "precipitations",
+          "faibles"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Chaleur et manque de pluie : risque d'assechement."
+    },
+    {
+      "id": "R09",
+      "operateur": "ET",
+      "si": [
+        [
+          "temperature",
+          "chaude"
+        ],
+        [
+          "pollution_eau",
+          "elevee"
+        ]
+      ],
+      "alors": {
+        "risque": "critique",
+        "priorite": "urgente"
+      },
+      "justification": "La chaleur aggrave le manque d'oxygene dans une eau polluee."
+    },
+    {
+      "id": "R10",
+      "operateur": "ET",
+      "si": [
+        [
+          "precipitations",
+          "fortes"
+        ],
+        [
+          "dechets",
+          "eleves"
+        ]
+      ],
+      "alors": {
+        "risque": "critique",
+        "priorite": "urgente"
+      },
+      "justification": "Le ruissellement entraine les dechets vers la zone humide."
+    },
+    {
+      "id": "R11",
+      "operateur": "ET",
+      "si": [
+        [
+          "precipitations",
+          "fortes"
+        ],
+        [
+          "pollution_eau",
+          "moyenne"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Le ruissellement peut apporter de nouveaux polluants."
+    },
+    {
+      "id": "R12",
+      "operateur": "ET",
+      "si": [
+        [
+          "precipitations",
+          "faibles"
+        ],
+        [
+          "pollution_eau",
+          "moyenne"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "Moins d'eau signifie des polluants plus concentres."
+    },
+    {
+      "id": "R13",
+      "operateur": "ET",
+      "si": [
+        [
+          "temperature",
+          "chaude"
+        ],
+        [
+          "pollution_eau",
+          "moyenne"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "elevee"
+      },
+      "justification": "La chaleur favorise la proliferation d'algues."
+    },
+    {
+      "id": "R14",
+      "operateur": "ET",
+      "si": [
+        [
+          "precipitations",
+          "normales"
+        ],
+        [
+          "temperature",
+          "moderee"
+        ],
+        [
+          "pollution_eau",
+          "faible"
+        ]
+      ],
+      "alors": {
+        "risque": "faible",
+        "priorite": "faible"
+      },
+      "justification": "Climat et qualite d'eau favorables."
+    },
+    {
+      "id": "R15",
+      "operateur": "ET",
+      "si": [
+        [
+          "pollution_air",
+          "elevee"
+        ],
+        [
+          "temperature",
+          "chaude"
+        ]
+      ],
+      "alors": {
+        "risque": "eleve",
+        "priorite": "urgente"
+      },
+      "justification": "La chaleur accentue certains polluants de l'air comme l'ozone."
+    }
+  ]
+}
