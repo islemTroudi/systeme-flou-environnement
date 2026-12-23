@@ -22,10 +22,19 @@ def inferer(activees, sorties, parametres):
             label: {"trimf": fuzz.trimf, "trapmf": fuzz.trapmf}[e["type"]](x, e["points"])
             for label, e in var["ensembles"].items()
         }
+        # Principe de precaution : une alerte du niveau le plus grave (dernier
+        # ensemble) attenue les conclusions plus faibles au lieu d'etre moyennee.
+        planchers = parametres.get("precaution", {})
+        grave = list(var["ensembles"])[-1]
+        alerte = max((r["force"] for r in activees if r["alors"].get(nom) == grave), default=0.0)
         agregee = np.zeros_like(x)
         for regle in activees:
             if nom in regle["alors"]:
-                coupe = np.fmin(regle["force"], ensembles[regle["alors"][nom]])
+                label = regle["alors"][nom]
+                force = regle["force"]
+                if label != grave and label in planchers:
+                    force = min(force, max(1 - alerte, planchers[label]))
+                coupe = np.fmin(force, ensembles[label])
                 agregee = np.fmax(agregee, coupe)
 
         valeur = niveau = None

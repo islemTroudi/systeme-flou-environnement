@@ -2,5 +2,12 @@
   "implication": "min",
   "agregation": "max",
   "defuzzification": "centroid",
-  "pas": 0.5
+  "pas": 0.5,
+  "precaution": {
+    "faible": 0.0,
+    "modere": 0.0,
+    "moyenne": 0.0,
+    "eleve": 0.3,
+    "elevee": 0.3
+  }
 }
