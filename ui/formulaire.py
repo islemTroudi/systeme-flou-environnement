@@ -7,7 +7,7 @@ from data_io.chargement import ErreurConfiguration, charger_configuration
 from engine.evaluation import evaluer_regles
 from engine.fuzzification import ErreurSaisie, fuzzifier
 from engine.moteur import CAS, NOMS, evaluer
-from ui.resultats import afficher_graphiques, afficher_historique, afficher_scores, comparer
+from ui.resultats import afficher_graphiques, afficher_historique, afficher_resultats, comparer
 from ui.theme import accueil, aller, habiller, titre
 
 ICONES = {"pollution_eau": "water_drop", "pollution_air": "air", "dechets": "delete", "temperature": "thermostat",
@@ -66,11 +66,12 @@ def _resultats(valeurs):
             [":material/speed: Scores", ":material/show_chart: Graphiques",
              ":material/compare_arrows: Comparaison", ":material/history: Historique"])
         with scores:
-            afficher_scores(resultats)
+            afficher_resultats(resultats)
         with graphiques:
             afficher_graphiques(resultats)
         with comparaison:
-            comparer(valeurs)
+            premier = st.selectbox("Premier scénario", list(CAS))
+            comparer(premier)
         with historique:
             nom = next((c for c, v in CAS.items() if [valeurs[n] for n in NOMS] == v), "saisie manuelle")
             afficher_historique(nom, valeurs, resultats)
