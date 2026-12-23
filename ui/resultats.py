@@ -25,7 +25,7 @@ def recommandation(priorite):
     return RECOMMANDATIONS[priorite["niveau"]]
 
 
-def afficher_resultats(resultats):
+def afficher_scores(resultats):
     st.subheader("Résultats")
     colonnes = st.columns(2)
     for colonne, nom, titre in zip(
@@ -66,12 +66,12 @@ def afficher_historique(scenario, valeurs, resultats):
         )
 
 
-def comparer(premier):
+def comparer(valeurs):
     st.subheader("Comparaison")
-    second = st.selectbox("Comparer avec", [c for c in CAS if c != premier])
+    second = st.selectbox("Comparer la saisie avec", list(CAS))
     lignes = {}
-    for cas in (premier, second):
-        resultats, _ = evaluer(dict(zip(NOMS, CAS[cas])))
+    for cas, v in (("saisie", valeurs), (second, dict(zip(NOMS, CAS[second])))):
+        resultats, _ = evaluer(v)
         lignes[cas] = {
             nom: "-" if r["valeur"] is None else f"{r['valeur']:.1f} ({r['niveau']})"
             for nom, r in resultats.items()
@@ -79,14 +79,21 @@ def comparer(premier):
     st.table(lignes)
 
 
+def afficher_resultats(resultats):
+    """Page complete : scores, courbes, comparaison et historique."""
+    afficher_scores(resultats)
+    valeurs = st.session_state.get("valeurs")
+    if valeurs:
+        afficher_graphiques(resultats)
+        comparer(valeurs)
+        afficher_historique("saisie", valeurs, resultats)
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     st.title("Aide à la décision : zone humide")
     st.caption("Outil pédagogique, données d'exemple.")
     cas = st.selectbox("Scénario", list(CAS))
-    valeurs = dict(zip(NOMS, CAS[cas]))
-    resultats, _ = evaluer(valeurs)
+    st.session_state["valeurs"] = dict(zip(NOMS, CAS[cas]))
+    resultats, _ = evaluer(st.session_state["valeurs"])
     afficher_resultats(resultats)
-    afficher_graphiques(resultats)
-    comparer(cas)
-    afficher_historique(cas, valeurs, resultats)
