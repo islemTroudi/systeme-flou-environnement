@@ -1,7 +1,13 @@
 """Ecran des resultats et recommandations."""
+import logging
+
+import matplotlib.pyplot as plt
 import streamlit as st
 
+from data_io.chargement import charger_configuration
+from data_io.export import ajouter, ligne_decision, lire_historique
 from engine.moteur import CAS, NOMS, evaluer
+from visualization.graphiques import graphique_sortie
 
 RECOMMANDATIONS = {
     "faible": "Maintenir le suivi habituel de la zone.",
@@ -36,9 +42,51 @@ def afficher_resultats(resultats):
     st.info(recommandation(resultats["priorite"]))
 
 
+def afficher_graphiques(resultats):
+    sorties = charger_configuration("config")["sorties"]
+    for nom, variable in sorties.items():
+        figure = graphique_sortie(variable, resultats[nom])
+        st.pyplot(figure)
+        plt.close(figure)
+
+
+def afficher_historique(scenario, valeurs, resultats):
+    st.subheader("Historique")
+    if st.button("Enregistrer cette évaluation"):
+        texte = recommandation(resultats["priorite"])
+        ajouter(ligne_decision(scenario, valeurs, resultats, texte))
+    historique = lire_historique()
+    if not historique.empty:
+        st.dataframe(historique)
+        st.download_button(
+            "Exporter en CSV",
+            historique.to_csv(index=False).encode("utf-8-sig"),
+            "decisions.csv",
+            "text/csv",
+        )
+
+
+def comparer(premier):
+    st.subheader("Comparaison")
+    second = st.selectbox("Comparer avec", [c for c in CAS if c != premier])
+    lignes = {}
+    for cas in (premier, second):
+        resultats, _ = evaluer(dict(zip(NOMS, CAS[cas])))
+        lignes[cas] = {
+            nom: "-" if r["valeur"] is None else f"{r['valeur']:.1f} ({r['niveau']})"
+            for nom, r in resultats.items()
+        }
+    st.table(lignes)
+
+
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     st.title("Aide à la décision : zone humide")
     st.caption("Outil pédagogique, données d'exemple.")
     cas = st.selectbox("Scénario", list(CAS))
-    resultats, _ = evaluer(dict(zip(NOMS, CAS[cas])))
+    valeurs = dict(zip(NOMS, CAS[cas]))
+    resultats, _ = evaluer(valeurs)
     afficher_resultats(resultats)
+    afficher_graphiques(resultats)
+    comparer(cas)
+    afficher_historique(cas, valeurs, resultats)
